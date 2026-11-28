@@ -30,3 +30,10 @@ Names, budgets and fundings are stored encrypted with the vault's cipher.
 uv sync
 TOLLBOOTH_NOSTR_OPERATOR_NSEC=… uv run python -m purser_mcp.server
 ```
+
+<!-- dpyc-family -->
+## Part of Tollbooth DPYC™
+
+This service is one of the Tollbooth DPYC™ family of MCP servers.
+Browse them all in the [MCP catalog](https://cafe.tollbooth-dpyc.com/collections/mcps).
+The [DPYC Oracle](https://dpyc-oracle.fastmcp.app/mcp) lists the live network with its free `list_services` tool.
