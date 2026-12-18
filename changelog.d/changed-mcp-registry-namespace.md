@@ -1,0 +1,1 @@
+- The Official MCP Registry name is `com.tollbooth-dpyc/tollbooth-purser`. A `v*` tag asks the fleet publisher on dpyc-community to publish it.
