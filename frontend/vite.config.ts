@@ -27,7 +27,7 @@ export default defineConfig({
       mcpUrl: "https://purser-mcp.fastmcp.app/mcp",
       toolPrefix: "purser",
       source: "https://github.com/lonniev/tollbooth-purser",
-      registryName: "io.github.lonniev/tollbooth-purser",
+      registryName: "com.tollbooth-dpyc/tollbooth-purser",
       body: "agent-guide.md",
     }),
   ],
