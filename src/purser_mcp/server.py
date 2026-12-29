@@ -23,6 +23,7 @@ from typing import Any
 from urllib.parse import urlparse
 
 from fastmcp import FastMCP
+from fastmcp.skills.provider import SkillCatalogProvider
 from mcp.types import Icon
 from tollbooth.credential_templates import CredentialTemplate, FieldSpec
 from tollbooth.credential_validators import validate_btcpay_creds
@@ -36,7 +37,7 @@ from tollbooth.tool_identity import (
     ToolIdentity,
 )
 
-from purser_mcp import __version__
+from purser_mcp import __version__, catalog
 from purser_mcp.store import NotYours, PurserStore
 
 logger = logging.getLogger(__name__)
@@ -69,6 +70,10 @@ mcp = FastMCP(
         "prove that npub. The web console at https://purser.tollbooth-dpyc.com "
         "does all of this, and reads each member's statement at each Operator "
         "for the analytics.\n\n"
+        "## Skill\n"
+        "The composition skill sponsor-a-person is served as a skill:// resource "
+        "and as the sponsor_a_person prompt. Purser records budgets and never "
+        "holds or spends sats.\n\n"
         "## Pricing\n"
         "Tool prices are set by the operator's pricing model. Use "
         "`purser_check_price` to preview and `purser_check_balance` to see your balance."
@@ -165,6 +170,11 @@ tool = register_standard_tools(
     service_version=__version__,
 )
 
+try:
+    mcp.add_provider(SkillCatalogProvider(catalog.skill_objects()))
+except Exception as exc:  # noqa: BLE001
+    logger.warning("composition skill was not registered: %s", exc)
+
 _STORE: PurserStore | None = None
 
 
@@ -259,6 +269,15 @@ async def _store_call(coro: Any) -> Any:
         return await coro
     except NotYours as exc:
         raise ValueError(str(exc)) from None
+
+
+@mcp.prompt(
+    name="sponsor_a_person",
+    title="Sponsor a person's tool use",
+    description="Sponsor a person's use of Tollbooth DPYC™ Operators and keep the Organization's books.",
+)
+def sponsor_a_person_prompt() -> str:
+    return catalog.get_skill("sponsor-a-person")["body"]
 
 
 # ---------------------------------------------------------------------------

@@ -18,3 +18,4 @@ A good one-line pitch: *"Pay for your team's AI tools in one place, and see wher
 Sponsorship lives at each Operator: a member asks the owner's npub to sponsor them there, or the owner offers, and the other approves by Nostr DM.
 Purser's own tools keep the Organization's books; `tools/list` carries their arguments.
 Every tool acts for the owner and needs the connection to prove that npub.
+The composition skill is served as a `skill://` resource and as the `sponsor_a_person` prompt.

@@ -24,6 +24,12 @@ Its web console reads each member's statement at each Operator for the analytics
 Every tool acts for the Organization's owner, and the connection must prove that npub.
 Names, budgets and fundings are stored encrypted with the vault's cipher.
 
+Purser records budgets and never holds or spends sats.
+
+## Skill
+
+The composition skill `sponsor-a-person` is served as a `skill://` resource and as the `sponsor_a_person` prompt. It walks an agent through sponsoring a person's tool use: `purser_save_member`, `purser_save_project` with a budget, `purser_assign_member`, `purser_set_operators`, then a peer grant and `purchase_credits` at each Operator, then `purser_record_funding`.
+
 ## Run locally
 
 ```
