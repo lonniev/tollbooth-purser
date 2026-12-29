@@ -1,0 +1,1 @@
+- Purser serves the composition skill `sponsor-a-person` as a `skill://` resource and as the `sponsor_a_person` prompt. It walks an agent through sponsoring a person's tool use and states that Purser records budgets and never holds or spends sats.
